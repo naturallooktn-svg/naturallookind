@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://naturallooktn-svg.github.io/naturallookind/sitemap.xml
