@@ -739,7 +739,7 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
         <!-- Flip Card 1 -->
         <div class="space-y-3">
           <button type="button" data-flip-card="0" aria-label="Toggle Microblading Transformation 1 Before and After"
@@ -823,6 +823,49 @@
           <div class="px-1 flex items-center justify-between">
             <h3 class="font-serif text-lg text-on-surface">Tail Extension &amp; Symmetry</h3>
             <span class="text-[11px] text-on-surface-variant">Precision Brow Design</span>
+          </div>
+        </div>
+
+        <!-- Flip Card 3 -->
+        <div class="space-y-3">
+          <button type="button" data-flip-card="2" aria-label="Toggle Microblading Transformation 3 Before and After"
+            class="flip-perspective w-full aspect-[4/3] block text-left focus:outline-none cursor-pointer">
+            <div class="flip-card-inner rounded-2xl shadow-xl">
+              <!-- Front: Before -->
+              <div class="flip-face rounded-2xl overflow-hidden border border-outline-variant/60 bg-surface-container">
+                <img src="./img/before 3.jpeg" alt="Eyebrows before microblading - natural sparse brow definition"
+                  class="w-full h-full object-cover object-center" />
+                <div
+                  class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-between">
+                  <span
+                    class="px-3 py-1 rounded-full bg-black/70 border border-white/25 text-white text-[10px] font-bold uppercase tracking-widest">Before</span>
+                  <span class="text-[11px] text-zinc-200 flex items-center gap-1">
+                    <span>Tap to flip</span>
+                    <span class="material-symbols-outlined text-[15px]">flip</span>
+                  </span>
+                </div>
+              </div>
+              <!-- Back: After -->
+              <div
+                class="flip-face flip-face-back rounded-2xl overflow-hidden border border-secondary/60 bg-surface-container">
+                <img src="./img/after 3.jpeg" alt="Eyebrows after microblading - bold defined permanent eyebrow shape"
+                  class="w-full h-full object-cover object-center" />
+                <div
+                  class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-between">
+                  <span
+                    class="px-3 py-1 rounded-full bg-secondary text-on-secondary text-[10px] font-bold uppercase tracking-widest">After
+                    Microblading</span>
+                  <span class="text-[11px] text-secondary flex items-center gap-1">
+                    <span>Tap to flip</span>
+                    <span class="material-symbols-outlined text-[15px]">flip</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </button>
+          <div class="px-1 flex items-center justify-between">
+            <h3 class="font-serif text-lg text-on-surface">Bold Brow Definition</h3>
+            <span class="text-[11px] text-on-surface-variant">Custom Shape &amp; Fill</span>
           </div>
         </div>
       </div>
@@ -1331,15 +1374,12 @@
 
       setInterval(() => {
         if (userPausedFlip) return;
-        const phase = flipStep % 4;
-        if (phase === 0) {
-          flipInners[0].classList.add("is-flipped");
-        } else if (phase === 1 && flipInners[1]) {
-          flipInners[1].classList.add("is-flipped");
-        } else if (phase === 2) {
-          flipInners[0].classList.remove("is-flipped");
-        } else if (phase === 3 && flipInners[1]) {
-          flipInners[1].classList.remove("is-flipped");
+        const n = flipInners.length;
+        const phase = flipStep % (n * 2);
+        if (phase < n) {
+          flipInners[phase].classList.add("is-flipped");
+        } else {
+          flipInners[phase - n].classList.remove("is-flipped");
         }
         flipStep += 1;
       }, 1800);
